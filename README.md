@@ -170,13 +170,22 @@ ui-optical-precision/
 
 O pacote inicial foi verificado quanto à integridade dos arquivos, sintaxe YAML, referências internas e comportamento da calculadora. A execução de ponta a ponta nos agentes ainda precisa ser validada. Consulte o [guia de validação](references/validation.md) para os testes de aceitação sugeridos.
 
-## Créditos
+## Créditos e origem da skill
 
-Inspirada nas técnicas de alinhamento óptico e geometria de botões arredondados demonstradas por **José Carlos Amorim (@josecarlosamorim.ai)**. Esta skill adapta os conceitos observados para um fluxo de trabalho reutilizável por agentes de IA e acrescenta práticas de engenharia, verificações de acessibilidade e uma calculadora opcional.
+A origem desta skill é um vídeo educativo criado por **José Carlos Amorim (@josecarlosamorim.ai)**, no qual ele demonstra técnicas de alinhamento óptico, geometria de botões arredondados e compensação matemática de espaçamentos em interfaces.
 
-Consulte as [notas sobre o vídeo](references/video-notes.md) para distinguir os ensinamentos originais das extensões implementadas.
+**Os créditos pelo conteúdo original, pela inspiração e pelos ensinamentos apresentados no vídeo pertencem a José Carlos Amorim.**
 
-Este é um projeto independente da comunidade, sem vínculo oficial com OpenAI, Anthropic, Google, xAI ou outras empresas mencionadas.
+A UI Optical Precision foi desenvolvida por Jonatha Maicon (Jhontropinha) como uma adaptação independente desse vídeo para o formato aberto Agent Skills. Transformamos os ensinamentos demonstrados em instruções operacionais reutilizáveis por agentes de IA, acrescentando documentação, uma calculadora geométrica, exemplos e critérios de validação e acessibilidade.
+
+Conheça e acompanhe o trabalho do criador do conteúdo original:
+
+- [Instagram — @josecarlosamorim.ai](https://www.instagram.com/josecarlosamorim.ai?fqnt=MTJzbnlwOXFvOGo5bA==)
+- [YouTube — José Carlos Amorim](https://youtube.com/@josecarlosamorim-ai?si=VAuOfjKC9tk-WcMP)
+
+Consulte as [notas sobre o vídeo](references/video-notes.md) para distinguir os ensinamentos observados das extensões implementadas neste projeto.
+
+Esta é uma adaptação independente, sem alegação de parceria, aprovação ou participação do criador original. A licença MIT aplica-se aos arquivos e à implementação deste projeto, não ao vídeo original ou a outros materiais de terceiros. O projeto também não possui vínculo oficial com OpenAI, Anthropic, Google, xAI ou outras empresas mencionadas.
 
 ## Contribuições
 
