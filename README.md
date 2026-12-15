@@ -1,82 +1,146 @@
 # UI Optical Precision
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![Codex](https://img.shields.io/badge/Agent-Codex-black)
-![CSS](https://img.shields.io/badge/focus-UI%20%26%20CSS-663399)
-![Python](https://img.shields.io/badge/calculator-Python%203-3776AB)
-![License](https://img.shields.io/badge/license-MIT-green)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-1.0.0-blue)
+![Agent Skills](https://img.shields.io/badge/padr%C3%A3o-Agent%20Skills-black)
+![CSS](https://img.shields.io/badge/foco-UI%20%26%20CSS-663399)
+![Python](https://img.shields.io/badge/calculadora-Python%203-3776AB)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
-A framework-agnostic Agent Skill for Codex that improves the optical alignment, spacing, and geometry of web interfaces through mathematical reasoning and visual validation.
+Uma skill multiplataforma para agentes de inteligência artificial que melhora o alinhamento óptico, o espaçamento e a geometria de interfaces web por meio de raciocínio matemático e validação visual.
 
-## Why this skill exists
+Desenvolvida inicialmente para o Codex, segue o padrão aberto [Agent Skills](https://agentskills.io/) e pode ser utilizada por outros agentes compatíveis com `SKILL.md`.
 
-Equal CSS padding does not always look equal. Rounded corners, icon bounds, and the visible shape of text can make mathematically aligned components appear unbalanced. UI Optical Precision helps Codex diagnose these differences and make focused corrections without redesigning the entire interface.
+## Por que esta skill existe?
 
-## Features
+Espaçamentos iguais no CSS nem sempre parecem iguais visualmente. Cantos arredondados, limites dos ícones e o formato visível dos textos podem fazer componentes matematicamente alinhados parecerem desequilibrados.
 
-- Optical alignment and concentric positioning of icons in pill-shaped controls.
-- Effective corner radius and area-based spacing calculations.
-- Role-aware spacing for text-only, icon-only, leading-icon, and trailing-icon controls.
-- Visual audits of buttons, badges, chips, tabs, and shared design-system components.
-- Responsive, accessible, and RTL-aware validation.
-- A standalone HTML demonstration and an optional dependency-free Python calculator.
+A UI Optical Precision ajuda agentes de IA a diagnosticar essas diferenças e realizar correções pontuais sem redesenhar toda a interface.
 
-## How it works
+## Funcionalidades
 
-For a symmetric pill with a rendered height of 40 px, the effective radius is 20 px. A 24 px circular icon should have an 8 px inset from the outer edge when there is no border. The average width of the two corner cutouts is approximately 4.29 px, which can be evaluated as additional text-side padding.
+- Alinhamento óptico e posicionamento concêntrico de ícones em componentes com formato de cápsula.
+- Cálculo do raio efetivo e da compensação de espaçamento baseada na geometria.
+- Espaçamentos adaptados a componentes com texto, ícones à esquerda, à direita ou em ambas as extremidades.
+- Auditoria visual de botões, badges, chips, abas e componentes compartilhados de design systems.
+- Validação de responsividade, acessibilidade e interfaces com direção da direita para a esquerda (RTL).
+- Demonstração independente em HTML e calculadora opcional em Python, sem dependências externas.
 
-The corner cutout area is `r² × (1 − π/4)`. For a full symmetric pill, the corresponding average compensation is `r × (1 − π/4)`.
+## Como funciona?
 
-These calculations are a starting point, not a universal rule for visual perception. The skill asks Codex to inspect the actual rendered component, compare the result, and preserve the existing design when no defect is evident.
+Em um botão simétrico com 40 px de altura, o raio efetivo é de 20 px. Um ícone circular de 24 px deve ficar a 8 px da extremidade externa, na ausência de borda. A largura média da área retirada pelos dois cantos é de aproximadamente 4,29 px, que pode ser avaliada como compensação adicional no lado do texto.
 
-Explore the [HTML demonstration](assets/pill-example.html) by opening it in a browser, or read the [geometry reference](references/geometry.md).
+A área retirada de cada canto é calculada por `r² × (1 − π/4)`. Em uma cápsula simétrica completa, a compensação média correspondente é `r × (1 − π/4)`.
 
-## Installation
+Esses cálculos são um ponto de partida, não uma regra universal da percepção visual. A skill orienta o agente a inspecionar o componente renderizado, comparar os resultados e preservar o design existente quando não houver um problema demonstrável.
 
-Clone this repository into your user-level Codex skills directory. For a private repository, authenticate with GitHub first.
+Abra a [demonstração HTML](assets/pill-example.html) no navegador ou consulte a [referência de geometria](references/geometry.md).
+
+## Compatibilidade
+
+A mesma pasta da skill pode ser utilizada nos ambientes abaixo. Os caminhos são exemplos de instalação no projeto, relativos à sua raiz, salvo quando indicado.
+
+| Plataforma | Modo de utilização | Diretório de skills |
+| --- | --- | --- |
+| [OpenAI Codex](https://developers.openai.com/codex/skills) | Agent Skills | `.agents/skills/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | Agent Skills | `.claude/skills/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | Agent Skills | `.gemini/skills/` |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | Agent Skills | `.agents/skills/` |
+| [Grok Build](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md) | Agent Skills | `.grok/skills/` |
+| [GitHub Copilot](https://docs.github.com/pt/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) | Agent Skills | `.github/skills/` |
+| [OpenCode](https://opencode.ai/docs/skills/) | Agent Skills | `.opencode/skills/` |
+| ChatGPT, Claude, Gemini e Grok (chat) | Instruções manuais ou recurso de skills, quando disponível | Anexar ou fornecer os arquivos |
+| DeepSeek, Mistral, Qwen e outros modelos | Instruções manuais ou agente compatível | Depende do ambiente utilizado |
+
+A compatibilidade é baseada no formato aberto e na documentação dos respectivos agentes. **Ainda não foi executado um teste de ponta a ponta em cada plataforma.** Nem todos os chats oferecem instalação nativa de skills, acesso ao sistema de arquivos ou execução de Python. Os recursos disponíveis variam conforme o produto, a versão, as ferramentas e as permissões concedidas.
+
+O arquivo `agents/openai.yaml` é uma configuração opcional específica do Codex. Os demais agentes utilizam o `SKILL.md` e os recursos compartilhados, sem depender dessa configuração.
+
+## Instalação
+
+Clone o repositório na pasta de skills do agente escolhido. Se o repositório estiver privado, autentique-se no GitHub antes de cloná-lo.
+
+### Codex — instalação global
 
 **Windows (PowerShell)**
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
-git clone https://github.com/Jhontropinha/Ui-Optional-Precision.git "$HOME\.agents\skills\ui-optical-precision"
+git clone https://github.com/Jhontropinha/Ui-Optical-Precision.git "$HOME\.agents\skills\ui-optical-precision"
 ```
 
 **macOS / Linux**
 
 ```bash
 mkdir -p ~/.agents/skills
-git clone https://github.com/Jhontropinha/Ui-Optional-Precision.git ~/.agents/skills/ui-optical-precision
+git clone https://github.com/Jhontropinha/Ui-Optical-Precision.git ~/.agents/skills/ui-optical-precision
 ```
 
-Alternatively, extract the repository ZIP and place its contents in a folder named `ui-optical-precision` in that directory. For a project-local installation, place the folder in the project's `.agents/skills/` directory.
+### Claude Code — instalação global
 
-See the [official Codex skills documentation](https://developers.openai.com/codex/skills) for supported installation locations. Restart or reopen Codex if the skill does not appear.
+```bash
+git clone https://github.com/Jhontropinha/Ui-Optical-Precision.git ~/.claude/skills/ui-optical-precision
+```
 
-## Usage
+### Outros agentes — instalação no projeto
 
-Invoke the skill explicitly in a Codex prompt:
+Execute o comando correspondente na raiz do projeto em que deseja usar a skill. Escolha apenas o agente que utiliza.
+
+```bash
+# Codex / Google Antigravity
+git clone https://github.com/Jhontropinha/Ui-Optical-Precision.git .agents/skills/ui-optical-precision
+
+# Claude Code
+git clone https://github.com/Jhontropinha/Ui-Optical-Precision.git .claude/skills/ui-optical-precision
+
+# Gemini CLI
+git clone https://github.com/Jhontropinha/Ui-Optical-Precision.git .gemini/skills/ui-optical-precision
+
+# Grok Build
+git clone https://github.com/Jhontropinha/Ui-Optical-Precision.git .grok/skills/ui-optical-precision
+
+# GitHub Copilot
+git clone https://github.com/Jhontropinha/Ui-Optical-Precision.git .github/skills/ui-optical-precision
+
+# OpenCode
+git clone https://github.com/Jhontropinha/Ui-Optical-Precision.git .opencode/skills/ui-optical-precision
+```
+
+Também é possível baixar o ZIP pelo GitHub, extrair seu conteúdo e colocar a pasta `ui-optical-precision` no diretório correspondente. Garanta que o arquivo `SKILL.md` esteja diretamente dentro dessa pasta. Reabra o agente caso a skill não apareça. Consulte os links da tabela para opções de instalação global e comandos específicos da sua versão.
+
+### Uso em outros chats e modelos
+
+Quando não houver suporte nativo a Agent Skills, anexe o [SKILL.md](SKILL.md) e os arquivos relevantes de [references/](references/), ou forneça seu conteúdo como instruções. Envie também o código ou as capturas de tela da interface que deseja analisar.
+
+A execução do script e a validação no navegador são opcionais e dependem das ferramentas disponíveis. Caso não possam ser realizadas, o agente deve informar essa limitação.
+
+## Como utilizar
+
+No Codex, invoque explicitamente a skill com `$ui-optical-precision`. No Claude Code, utilize `/ui-optical-precision`. Em outros agentes, solicite a skill pelo nome ou utilize o mecanismo de ativação documentado pela plataforma.
+
+Exemplo de prompt universal:
 
 ```text
-Use $ui-optical-precision to audit and refine this project's UI.
-Fix demonstrated optical alignment and spacing issues while preserving
-its design language, accessibility, and existing functionality.
-Validate the changes and report any checks you could not perform.
+Utilize a skill ui-optical-precision para auditar e aprimorar
+a interface deste projeto. Corrija problemas demonstráveis de
+alinhamento óptico e espaçamento, preservando a identidade visual,
+a acessibilidade e as funcionalidades existentes.
+
+Valide as alterações e informe quais verificações não puderam ser feitas.
 ```
 
-The skill also allows implicit invocation when Codex identifies a relevant frontend task. It does not require a particular frontend framework or an external API. Browser-based validation depends on the tools available in the Codex environment.
+A ativação implícita pode ocorrer nos agentes que oferecem esse recurso. Não é necessário utilizar um framework front-end específico ou uma API externa.
 
-### Optional geometry calculator
+### Calculadora geométrica opcional
 
-Run this command from the skill directory using Python 3 (use `python3` instead of `python` if needed):
+Execute na pasta da skill utilizando Python 3 (substitua `python` por `python3` se necessário):
 
 ```bash
 python scripts/optical_geometry.py --height 40 --icon 24 --padding 16
 ```
 
-The calculator reports the effective radius, candidate padding, target icon inset, and related geometric values. It is read-only and uses only the Python standard library.
+A calculadora informa o raio efetivo, o espaçamento sugerido, a posição do ícone e outros valores geométricos. Ela não modifica arquivos e utiliza apenas a biblioteca padrão do Python.
 
-## Repository structure
+## Estrutura do repositório
 
 ```text
 ui-optical-precision/
@@ -96,26 +160,28 @@ ui-optical-precision/
 └── SKILL.md
 ```
 
-- [`SKILL.md`](SKILL.md) — main instructions and activation criteria.
-- [`agents/openai.yaml`](agents/openai.yaml) — Codex interface metadata.
-- [`references/`](references/) — geometry, validation, and source notes.
-- [`scripts/optical_geometry.py`](scripts/optical_geometry.py) — optional calculator.
-- [`assets/pill-example.html`](assets/pill-example.html) — standalone before/after examples.
+- [`SKILL.md`](SKILL.md) — instruções principais e critérios de ativação compartilhados entre agentes.
+- [`agents/openai.yaml`](agents/openai.yaml) — metadados opcionais da interface do Codex.
+- [`references/`](references/) — geometria, validação e notas sobre o conteúdo original.
+- [`scripts/optical_geometry.py`](scripts/optical_geometry.py) — calculadora opcional.
+- [`assets/pill-example.html`](assets/pill-example.html) — demonstração independente de antes e depois.
 
-## Validation status
+## Estado da validação
 
-The initial package was checked for file integrity, YAML syntax, internal references, and calculator behavior. End-to-end execution in Codex has not yet been verified. The [validation guide](references/validation.md) describes suggested acceptance checks.
+O pacote inicial foi verificado quanto à integridade dos arquivos, sintaxe YAML, referências internas e comportamento da calculadora. A execução de ponta a ponta nos agentes ainda precisa ser validada. Consulte o [guia de validação](references/validation.md) para os testes de aceitação sugeridos.
 
-## Credits
+## Créditos
 
-Inspired by the optical alignment and rounded-button geometry techniques demonstrated by José Carlos Amorim (@josecarlosamorim.ai). This skill adapts the observed techniques into a reusable Codex workflow and adds engineering safeguards, accessibility checks, and an optional calculator. See the [source notes](references/video-notes.md) for the distinction between source observations and extensions.
+Inspirada nas técnicas de alinhamento óptico e geometria de botões arredondados demonstradas por **José Carlos Amorim (@josecarlosamorim.ai)**. Esta skill adapta os conceitos observados para um fluxo de trabalho reutilizável por agentes de IA e acrescenta práticas de engenharia, verificações de acessibilidade e uma calculadora opcional.
 
-This is an independent community skill, not an official OpenAI product.
+Consulte as [notas sobre o vídeo](references/video-notes.md) para distinguir os ensinamentos originais das extensões implementadas.
 
-## Contributing
+Este é um projeto independente da comunidade, sem vínculo oficial com OpenAI, Anthropic, Google, xAI ou outras empresas mencionadas.
 
-Issues and pull requests with reproducible UI examples, geometry corrections, and validation improvements are welcome. When possible, include before/after screenshots, component dimensions, and relevant browser or accessibility checks.
+## Contribuições
 
-## License
+Issues e pull requests com exemplos reproduzíveis de interfaces, correções geométricas e melhorias de validação são bem-vindos. Sempre que possível, inclua capturas de tela de antes e depois, dimensões dos componentes e verificações relevantes de navegador ou acessibilidade.
 
-[MIT](LICENSE).
+## Licença
+
+Distribuído sob a licença [MIT](LICENSE).
