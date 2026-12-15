@@ -2,6 +2,14 @@
 
 Source: user-supplied MP4, about 104 seconds, identified by the end card as José Carlos Amorim (@josecarlosamorim.ai). Reviewed the visible frames, diagrams, code and burned-in Portuguese captions at regular intervals plus closer samples of the formulas. Audio was not transcribed; this is not a complete speech transcript. Timestamps are approximate.
 
+The original video's educational content and inspiration are credited to José Carlos Amorim. Jonatha Maicon (Jhontropinha) independently adapted the demonstrated concepts into the Agent Skills format; this is not a claim of endorsement or collaboration.
+
+Creator profiles supplied for attribution:
+- [Instagram](https://www.instagram.com/josecarlosamorim.ai?fqnt=MTJzbnlwOXFvOGo5bA==)
+- [YouTube](https://youtube.com/@josecarlosamorim-ai?si=VAuOfjKC9tk-WcMP)
+
+The repository's MIT license does not extend to the original video or third-party materials.
+
 | Time | Observed teaching |
 | --- | --- |
 | 00:00–00:17 | The "Aprovar" pill looks good at first. Example uses vertical padding 0.5em (8px in its illustrated scale), horizontal padding 1em (16px), and nominal radius 999px. |
@@ -13,4 +21,4 @@ Source: user-supplied MP4, about 104 seconds, identified by the end card as Jos�
 | 01:09–01:17 | Before/after of the Tutor pill, with the icon centered and the example labeled as a 1.6px error (20px vs 21.6px). |
 | 01:18–01:41 | Multiple small geometric inconsistencies across an interface accumulate; applying consistent rules improves visual cohesion. |
 
-The reusable skill operationalizes these observations for Codex. Role-aware selectors, border-aware formulas, accessibility, RTL, responsive checks, nested cards, evaluation prompts and the calculator are engineering additions, not attributed verbatim to the video. The math describes an average cutout width and does not establish a universal psychophysical law of aesthetics. The goal is to use it as a testable starting point and preserve designs when no issue is demonstrated.
+The reusable skill operationalizes these observations for Codex and other compatible agents. Role-aware selectors, border-aware formulas, accessibility, RTL, responsive checks, nested cards, evaluation prompts and the calculator are engineering additions, not attributed verbatim to the video. The math describes an average cutout width and does not establish a universal psychophysical law of aesthetics. The goal is to use it as a testable starting point and preserve designs when no issue is demonstrated.
