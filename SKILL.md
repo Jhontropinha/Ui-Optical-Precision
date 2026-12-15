@@ -7,9 +7,13 @@ description: Create, audit, or refine web UI optical alignment, concentric pill 
 
 Apply geometric reasoning and rendered evidence to improve existing visual designs. Preserve the user's requested scope, design language, semantic behavior, and project conventions. Do not redesign unrelated UI or turn every control into a pill.
 
+## Portability
+
+This skill uses the open Agent Skills format. Follow the host agent's discovery, permissions, and execution mechanisms. The optional `agents/openai.yaml` file is Codex-specific and is not required by other agents. Resolve references, assets and scripts relative to the skill directory. If the host cannot access files, a terminal or a browser, use the supplied materials and available tools, perform calculations manually when needed, and explicitly report missing validation. Never assume capabilities based solely on the model name.
+
 ## Workflow
 
-1. Inspect the project and applicable AGENTS.md. Locate shared components, styles, tokens, variants, and existing visual/browser tests. Establish whether the task is audit-only or implementation. For an audit, do not edit source unless asked.
+1. Inspect the project and applicable repository instructions (such as AGENTS.md, CLAUDE.md, GEMINI.md, or the host agent's equivalent). Locate shared components, styles, tokens, variants, and existing visual/browser tests. Establish whether the task is audit-only or implementation. For an audit, do not edit source unless asked.
 2. Establish a baseline: render the affected views when browser tools are available; record viewport, theme, direction, font size, state and screenshots. Inspect computed dimensions, padding, border widths, radius, icon bounds, text line-height and gap. If no browser is available, inspect source and mark visual checks as pending; never claim visual verification from code alone.
 3. Diagnose the actual problem. Separate box alignment, visible glyph alignment, circular concentricity, edge-area compensation and component-to-component consistency. Distinguish intentional asymmetry from a defect. Prioritize repeated or clearly visible defects rather than adding speculative micro-adjustments.
 4. For circular ends, read `references/geometry.md`. Compute the actual rendered radius and the center of the end cap. For a circular icon with a square box of side s, the target distance from outer inline edge to icon box is r - s/2 for a centered full pill. Subtract the border and existing padding when computing the required adjustment. Inspect SVG viewBox and visible ink before treating a box center as optical center. Use logical properties. If dimensions are unknown or the icon does not fit, retain safe spacing and measure before changing it.
