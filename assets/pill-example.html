@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Optical Precision — demonstração</title>
+<style>
+:root { color-scheme: light dark; font: 100%/1.5 system-ui, sans-serif; }
+body { margin: 2rem auto; padding: 0 1rem; max-inline-size: 44rem; }
+.group { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-block:1rem 2rem; }
+.pill {
+  --height: 2.5rem; --icon-size: 1.5rem; --base-padding: 1rem;
+  --radius: calc(var(--height) / 2);
+  --delta: calc(var(--radius) * .2146018366);
+  --icon-inset: calc(var(--radius) - var(--icon-size) / 2);
+  --text-inset: calc(var(--base-padding) + var(--delta));
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  box-sizing:border-box; min-block-size:var(--height); min-inline-size:var(--height);
+  padding-block:.5rem; padding-inline:var(--base-padding);
+  border:0; border-radius:var(--radius); background:#12635c; color:white;
+  box-shadow:inset 0 0 0 1px #ffffff30;
+  font:600 1rem/1.5rem system-ui,sans-serif; cursor:pointer;
+}
+.pill:focus-visible { outline: 3px solid #3489f5; outline-offset:3px; }
+.pill > svg { inline-size:var(--icon-size); block-size:var(--icon-size); flex:none; }
+.optical[data-start="icon"] { padding-inline-start:var(--icon-inset); }
+.optical[data-end="icon"] { padding-inline-end:var(--icon-inset); }
+.optical[data-start="text"] { padding-inline-start:var(--text-inset); }
+.optical[data-end="text"] { padding-inline-end:var(--text-inset); }
+.pill.icon-only { inline-size:var(--height); padding-inline:var(--icon-inset); }
+/* The demo is single-line for its short labels. In a project with long/wrapping
+   text, use its baseline wrapping control or measure its actual geometry. */
+</style>
+<h1>Precisão óptica</h1>
+<p>Comparação isolada: altura nominal 40px, ícone 24px, base horizontal 16px (com raiz 16px e sem borda física). As cores não fazem parte da técnica.</p>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<h2>Antes e depois</h2>
+<div class="group">
+  <button class="pill"><svg aria-hidden="true"><use href="#check"/></svg>Aprovar</button>
+  <button class="pill optical" data-start="icon" data-end="text"><svg aria-hidden="true"><use href="#check"/></svg>Aprovar</button>
+</div>
+<h2>Variantes ópticas</h2>
+<div class="group">
+  <button class="pill optical" data-start="text" data-end="icon">Aprovar<svg aria-hidden="true"><use href="#check"/></svg></button>
+  <button class="pill optical" data-start="text" data-end="text">Aprovar</button>
+  <button class="pill optical" data-start="icon" data-end="icon"><svg aria-hidden="true"><use href="#check"/></svg>Aprovar<svg aria-hidden="true"><use href="#check"/></svg></button>
+  <button class="pill icon-only" aria-label="Aprovar"><svg aria-hidden="true"><use href="#check"/></svg></button>
+</div>
+<h2>Direção RTL</h2>
+<div class="group" dir="rtl"><button class="pill optical" data-start="icon" data-end="text"><svg aria-hidden="true"><use href="#check"/></svg>موافقة</button></div>
+<p>Os botões são demonstrativos; não enviam ações. A compensação é um ponto de partida, a verificar no navegador.</p>
+</html>

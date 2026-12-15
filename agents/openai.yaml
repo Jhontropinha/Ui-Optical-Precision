@@ -1,0 +1,6 @@
+interface:
+  display_name: "UI Optical Precision"
+  short_description: "Refine UI spacing, icons and rounded geometry."
+  default_prompt: "Use $ui-optical-precision to inspect and refine the optical alignment of the requested UI components, preserving the existing design and validating the result."
+policy:
+  allow_implicit_invocation: true
